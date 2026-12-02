@@ -1,0 +1,501 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Two – Malachi 2:10–3:5</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: #f8f8f6;
+    color: #292929;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+      sans-serif;
+    line-height: 1.65;
+  }
+
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 55px 24px 80px;
+  }
+
+  .header {
+    margin-bottom: 38px;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-size: clamp(27px, 5vw, 36px);
+    line-height: 1.2;
+    letter-spacing: -1px;
+    margin: 0 0 12px;
+    font-weight: 650;
+  }
+
+  .subtitle {
+    color: #777;
+    font-size: 16px;
+  }
+
+  .big-idea {
+    background: #eeeee9;
+    border-radius: 8px;
+    padding: 20px 23px;
+    margin-top: 28px;
+    font-size: 15px;
+  }
+
+  .big-idea strong {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin-bottom: 7px;
+    color: #777;
+  }
+
+  /* Progress */
+
+  .progress-area {
+    margin-bottom: 35px;
+  }
+
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 10px;
+  }
+
+  .progress-track {
+    height: 4px;
+    background: #e5e5e0;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 25%;
+    background: #536c59;
+    transition: width 0.3s ease;
+  }
+
+  /* Navigation */
+
+  .step-nav {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 38px;
+    flex-wrap: wrap;
+  }
+
+  .step-button {
+    flex: 1;
+    min-width: 90px;
+    border: 1px solid #e5e5e0;
+    background: transparent;
+    padding: 11px 8px;
+    border-radius: 6px;
+    color: #888;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .step-button:hover {
+    border-color: #aaa;
+    color: #333;
+  }
+
+  .step-button.active {
+    background: #fff;
+    color: #292929;
+    border-color: #536c59;
+    font-weight: 600;
+  }
+
+  .step-button.completed {
+    color: #536c59;
+  }
+
+  /* Content */
+
+  .section {
+    display: none;
+    animation: fadeIn 0.25s ease;
+  }
+
+  .section.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-label {
+    color: #788b7b;
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  h2 {
+    font-size: 27px;
+    letter-spacing: -0.6px;
+    margin: 0 0 8px;
+    line-height: 1.3;
+  }
+
+  .section-description {
+    color: #888;
+    margin-bottom: 32px;
+    font-size: 15px;
+  }
+
+  .question {
+    margin-bottom: 27px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #e9e9e5;
+  }
+
+  .question:last-child {
+    border-bottom: none;
+  }
+
+  .question-number {
+    color: #788b7b;
+    font-size: 12px;
+    font-weight: 650;
+    margin-bottom: 6px;
+  }
+
+  .question p {
+    font-size: 16px;
+    margin: 0;
+    line-height: 1.7;
+  }
+
+  .passage {
+    display: inline-block;
+    background: #eeeee9;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  /* Footer navigation */
+
+  .footer-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #e5e5e0;
+    margin-top: 35px;
+    padding-top: 22px;
+  }
+
+  .nav-button {
+    border: 1px solid #deded8;
+    background: white;
+    color: #333;
+    padding: 11px 19px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .nav-button:hover {
+    background: #f0f0ec;
+  }
+
+  .nav-button.primary {
+    background: #536c59;
+    color: white;
+    border-color: #536c59;
+  }
+
+  .nav-button.primary:hover {
+    background: #425748;
+  }
+
+  .nav-button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  .complete-message {
+    display: none;
+    color: #536c59;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 500px) {
+    .container {
+      padding: 35px 19px 55px;
+    }
+
+    .step-nav {
+      gap: 5px;
+    }
+
+    .step-button {
+      font-size: 11px;
+      min-width: 0;
+      padding: 10px 4px;
+    }
+
+    h2 {
+      font-size: 24px;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+  <header class="header">
+    <div class="eyebrow">Advent Series · Study Two</div>
+    <h1>Malachi 2:10–3:5</h1>
+    <div class="subtitle">Advent: The Lord is coming!</div>
+
+    <div class="big-idea">
+      <strong>Big idea</strong>
+      As we wait for Jesus to return, we are called to remain
+      faithful to God, trusting that he will come to make
+      things right.
+    </div>
+  </header>
+
+  <div class="progress-area">
+    <div class="progress-info">
+      <span id="progress-label">Introduction</span>
+      <span id="progress-count">Step 1 of 4</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
+
+  <nav class="step-nav" aria-label="Study sections">
+    <button class="step-button active" data-step="0">
+      1. Introduction
+    </button>
+    <button class="step-button" data-step="1">
+      2. Observation
+    </button>
+    <button class="step-button" data-step="2">
+      3. Interpretation
+    </button>
+    <button class="step-button" data-step="3">
+      4. Application
+    </button>
+  </nav>
+
+  <!-- INTRODUCTION -->
+
+  <section class="section active" data-section="0">
+    <div class="question">
+      <div class="question-number">DISCUSSION</div>
+      <p>
+        What's something you're really looking forward to
+        happening? What makes waiting difficult?
+      </p>
+    </div>
+  </section>
+
+  <!-- OBSERVATION -->
+
+  <section class="section" data-section="1">
+    <div class="section-label">02 · Observation</div>
+    <div class="section-description">
+      Read Malachi 2:10–3:5 and then discuss the following questions.
+    </div>
+
+    <div class="question">
+      <div class="question-number">QUESTION 1</div>
+      <span class="passage">Malachi 2:10–16</span>
+      <p>
+        What were God's people doing that showed they were
+        being unfaithful to him and to one another?
+      </p>
+    </div>
+
+    <div class="question">
+      <div class="question-number">QUESTION 2</div>
+      <span class="passage">Malachi 2:17–3:5</span>
+      <p>
+        What does God promise will happen when he comes?
+        What will he do for his people, and what will he do
+        to those who reject him?
+      </p>
+    </div>
+  </section>
+
+  <!-- INTERPRETATION -->
+
+  <section class="section" data-section="2">
+    <div class="section-label">03 · Interpretation</div>
+    <div class="section-description">
+      Think about what Malachi is teaching us about God
+      and his promises.
+    </div>
+
+    <div class="question">
+      <div class="question-number">QUESTION 3</div>
+      <p>
+        In 2:17, the people question whether God really cares
+        about justice, because wicked people seem to prosper.
+        Why might some people feel like that today? How does God's promise to come and judge the world
+        answer this concern?
+      </p>
+    </div>
+
+    <div class="question">
+      <div class="question-number">QUESTION 4</div>
+      <span class="passage">Malachi 3:1 · Mark 1:1–15</span>
+      <p>
+        Malachi promises that God will send a messenger to
+        prepare the way for his coming (3:1). Christians
+        understand this was fulfilled through John the Baptist,
+        who prepared the way for Jesus (Mark 1:1–15).
+        How does Jesus' first coming begin to fulfil these
+        promises? What are we still waiting for Jesus to do
+        when he returns?
+      </p>
+    </div>
+  </section>
+
+  <!-- APPLICATION -->
+
+  <section class="section" data-section="3">
+    <div class="section-label">04 · Application</div>
+    <div class="section-description">
+      Think about how the passage should shape your everyday life.
+    </div>
+
+    <div class="question">
+      <div class="question-number">QUESTION 5</div>
+      <p>
+        Advent reminds us that Jesus has come and that he
+        will come again. How should knowing that Jesus will
+        return shape the way we live now? Where do you find
+        it difficult to remain faithful to God while waiting
+        for him?
+      </p>
+    </div>
+
+    
+  </section>
+
+  <div class="footer-nav">
+    <button class="nav-button" id="prev-button" disabled>
+      ← Previous
+    </button>
+
+    <button class="nav-button primary" id="next-button">
+      Next section →
+    </button>
+  </div>
+
+</main>
+
+<script>
+  const sections = document.querySelectorAll(".section");
+  const stepButtons = document.querySelectorAll(".step-button");
+  const progressFill = document.getElementById("progress-fill");
+  const progressLabel = document.getElementById("progress-label");
+  const progressCount = document.getElementById("progress-count");
+  const prevButton = document.getElementById("prev-button");
+  const nextButton = document.getElementById("next-button");
+  const completeMessage = document.getElementById("complete-message");
+
+  const names = [
+    "Introduction",
+    "Observation",
+    "Interpretation",
+    "Application"
+  ];
+
+  let currentStep = 0;
+
+  function showStep(step) {
+    currentStep = step;
+
+    sections.forEach((section, index) => {
+      section.classList.toggle("active", index === step);
+    });
+
+    stepButtons.forEach((button, index) => {
+      button.classList.toggle("active", index === step);
+      button.classList.toggle("completed", index < step);
+    });
+
+    progressFill.style.width = ((step + 1) / 4 * 100) + "%";
+    progressLabel.textContent = names[step];
+    progressCount.textContent = `Step ${step + 1} of 4`;
+
+    prevButton.disabled = step === 0;
+
+    if (step === 3) {
+      nextButton.textContent = "Back to beginning ↺";
+      completeMessage.style.display = "block";
+    } else {
+      nextButton.textContent = "Next section →";
+      completeMessage.style.display = "none";
+    }
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  }
+
+  stepButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      showStep(Number(button.dataset.step));
+    });
+  });
+
+  prevButton.addEventListener("click", () => {
+    if (currentStep > 0) {
+      showStep(currentStep - 1);
+    }
+  });
+
+  nextButton.addEventListener("click", () => {
+    if (currentStep < 3) {
+      showStep(currentStep + 1);
+    } else {
+      showStep(0);
+    }
+  });
+</script>
+
+</body>
+</html>
