@@ -1,0 +1,652 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Three – Malachi 3:6–4:6</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: #f8f8f6;
+    color: #292929;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+      sans-serif;
+    line-height: 1.65;
+  }
+
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 55px 24px 80px;
+  }
+
+  .header {
+    margin-bottom: 38px;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-size: clamp(27px, 5vw, 36px);
+    line-height: 1.2;
+    letter-spacing: -1px;
+    margin: 0 0 12px;
+    font-weight: 650;
+  }
+
+  .subtitle {
+    color: #777;
+    font-size: 16px;
+  }
+
+  /* Progress */
+
+  .progress-area {
+    margin-bottom: 35px;
+  }
+
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 10px;
+  }
+
+  .progress-track {
+    height: 4px;
+    background: #e5e5e0;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 25%;
+    background: #536c59;
+    transition: width 0.3s ease;
+  }
+
+  /* Navigation */
+
+  .step-nav {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 38px;
+    flex-wrap: wrap;
+  }
+
+  .step-button {
+    flex: 1;
+    min-width: 90px;
+    border: 1px solid #e5e5e0;
+    background: transparent;
+    padding: 11px 8px;
+    border-radius: 6px;
+    color: #888;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .step-button:hover {
+    border-color: #aaa;
+    color: #333;
+  }
+
+  .step-button.active {
+    background: #fff;
+    color: #292929;
+    border-color: #536c59;
+    font-weight: 600;
+  }
+
+  .step-button.completed {
+    color: #536c59;
+  }
+
+  /* Content */
+
+  .section {
+    display: none;
+    animation: fadeIn 0.25s ease;
+  }
+
+  .section.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-label {
+    color: #788b7b;
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  h2 {
+    font-size: 27px;
+    letter-spacing: -0.6px;
+    margin: 0 0 8px;
+    line-height: 1.3;
+  }
+
+  .section-description {
+    color: #888;
+    margin-bottom: 32px;
+    font-size: 15px;
+  }
+
+  .question {
+    margin-bottom: 27px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #e9e9e5;
+  }
+
+  .question:last-child {
+    border-bottom: none;
+  }
+
+  .question-number {
+    color: #788b7b;
+    font-size: 12px;
+    font-weight: 650;
+    margin-bottom: 6px;
+  }
+
+  .question p {
+    font-size: 16px;
+    margin: 0;
+    line-height: 1.7;
+  }
+
+  .passage {
+    display: inline-block;
+    background: #eeeee9;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  /* Leader's notes */
+
+  .leader-note {
+    margin-top: 17px;
+  }
+
+  .leader-note summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #85857d;
+    font-size: 13px;
+    cursor: pointer;
+    list-style: none;
+    transition: color 0.2s;
+  }
+
+  .leader-note summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .leader-note summary::before {
+    content: "+";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border: 1px solid #d8d8d1;
+    border-radius: 50%;
+    font-size: 15px;
+    line-height: 1;
+  }
+
+  .leader-note summary:hover {
+    color: #536c59;
+  }
+
+  .leader-note[open] summary::before {
+    content: "−";
+  }
+
+  .leader-note-content {
+    background: #eeeee9;
+    border-radius: 7px;
+    padding: 16px 18px;
+    margin-top: 12px;
+    animation: fadeIn 0.2s ease;
+  }
+
+  .leader-note-heading {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #788b7b;
+    margin-bottom: 7px;
+  }
+
+  .leader-note-content p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #555;
+  }
+
+  /* Footer navigation */
+
+  .footer-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #e5e5e0;
+    margin-top: 35px;
+    padding-top: 22px;
+  }
+
+  .nav-button {
+    border: 1px solid #deded8;
+    background: white;
+    color: #333;
+    padding: 11px 19px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .nav-button:hover {
+    background: #f0f0ec;
+  }
+
+  .nav-button.primary {
+    background: #536c59;
+    color: white;
+    border-color: #536c59;
+  }
+
+  .nav-button.primary:hover {
+    background: #425748;
+  }
+
+  .nav-button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  .complete-message {
+    display: none;
+    color: #536c59;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 500px) {
+    .container {
+      padding: 35px 19px 55px;
+    }
+
+    .step-nav {
+      gap: 5px;
+    }
+
+    .step-button {
+      font-size: 11px;
+      min-width: 0;
+      padding: 10px 4px;
+    }
+
+    h2 {
+      font-size: 24px;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+  <header class="header">
+    <div class="eyebrow">Advent Series · Study Three</div>
+    <h1>Malachi 3:6–4:6</h1>
+    <div class="subtitle">Advent: The Lord is coming!</div>
+  </header>
+
+  <div class="progress-area">
+    <div class="progress-info">
+      <span id="progress-label">Introduction</span>
+      <span id="progress-count">Step 1 of 4</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
+
+  <nav class="step-nav" aria-label="Study sections">
+    <button class="step-button active" data-step="0">
+      1. Introduction
+    </button>
+    <button class="step-button" data-step="1">
+      2. Observation
+    </button>
+    <button class="step-button" data-step="2">
+      3. Interpretation
+    </button>
+    <button class="step-button" data-step="3">
+      4. Application
+    </button>
+  </nav>
+
+  <!-- INTRODUCTION -->
+
+  <section class="section active" data-section="0">
+    <div class="question">
+      <div class="question-number">DISCUSSION (10 mins)</div>
+      <p>
+        Have you ever felt like doing the right thing was pointless,
+        especially when it seemed like others were getting ahead
+        by doing the wrong thing? What made it difficult to keep
+        going?
+      </p>
+    </div>
+  </section>
+
+  <!-- OBSERVATION -->
+
+  <section class="section" data-section="1">
+    <div class="section-label">02 · Observation (15 mins)</div>
+    <div class="section-description">
+      Read from Malachi 3:6 to the end of the book and then discuss the following questions.
+    </div>
+
+    <div class="question">
+      <div class="question-number">QUESTION 1</div>
+      <span class="passage">Malachi 3:6–12</span>
+      <p>
+        God calls his people to return to him (v. 7).
+        What had they been doing that showed they had turned
+        away from him? What does God promise if they return?
+      </p>
+
+      <details class="leader-note">
+        <summary>Stuck on this question? Reveal a leader's note</summary>
+        <div class="leader-note-content">
+          <div class="leader-note-heading">Leader's note</div>
+          <p>
+            God's people had been robbing him by withholding
+            their tithes and offerings (vv. 8–9). Their
+            unfaithfulness showed that they had not truly
+            returned to God or honoured their covenant with him.
+          </p>
+          <br>
+          <p>
+            God promises that if they return to him, he will
+            bless them. He challenges them to bring the whole
+            tithe into the storehouse and promises abundant
+            provision (vv. 10–12). Their experience of hardship
+            was not evidence that God had abandoned them, but
+            that they had turned away from him.
+          </p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question">
+      <div class="question-number">QUESTION 2</div>
+      <span class="passage">Malachi 3:13–18</span>
+      <p>
+        What were some people saying about serving God?
+        How were the people who feared and honoured God
+        different? What does God promise them?
+      </p>
+
+      <details class="leader-note">
+        <summary>Stuck on this question? Reveal a leader's note</summary>
+        <div class="leader-note-content">
+          <div class="leader-note-heading">Leader's note</div>
+          <p>
+            Some people were complaining that it
+            was futile to serve God. They saw the wicked
+            prospering and those who challenged God seeming
+            to get ahead (vv. 14–15).
+          </p>
+          <br>
+          <p>
+            But others feared God and honoured his name.
+            God listened to them, and a scroll of remembrance was
+            recorded for them (v. 16). God promises that they will be his treasured
+            possession. He will show them fatherly compasssion and will eventually 
+            bring to light those who had rejected him (vv. 17–18).
+          </p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- INTERPRETATION -->
+
+  <section class="section" data-section="2">
+    <div class="section-label">03 · Interpretation (10 mins)</div>
+    <div class="section-description">
+      Think about what Malachi is teaching us about God's
+      faithfulness, judgment and promises.
+    </div>
+
+    <div class="question">
+      <div class="question-number">QUESTION 3</div>
+      <span class="passage">Malachi 4:1–3</span>
+      <p>
+        Malachi describes a coming day when God will judge
+        the wicked but bring healing and joy to those who
+        fear him. Why is it important that God will one day
+        make a clear distinction between the righteous and
+        the wicked? How does this give hope to those who
+        faithfully serve him?
+      </p>
+
+      <details class="leader-note">
+        <summary>Stuck on this question? Reveal a leader's note</summary>
+        <div class="leader-note-content">
+          <div class="leader-note-heading">Leader's note</div>
+          <p>
+            God's judgment means that evil will not
+            go unpunished and injustice will not have the
+            final word. Those who seem powerful and prosperous
+            now will ultimately be brought low, while those
+            who fear God will be vindicated.
+          </p>
+          <br>
+          <p>
+            For God's people, that day will bring healing,
+            joy and freedom. The image of the sun of
+            righteousness rising with healing in its rays
+            gives us great encouragement as we look to the future.
+          </p>
+          <br>
+          <p>
+            God's people are not spared because
+            they have earned his favour. Their hope rests
+            in God's mercy and compassion (3:17).
+          </p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question">
+      <div class="question-number">QUESTION 4</div>
+      <span class="passage">Malachi 4:4–6 · Mark 1:1–15</span>
+      <p>
+        Malachi finishes by promising that God will send
+        Elijah before the great and dreadful day of the LORD.
+        Christians understand this promise was fulfilled
+        through John the Baptist, who prepared the way for
+        Jesus. How does Jesus' coming begin to fulfil these
+        promises? What are we still waiting for Jesus to do
+        when he returns?
+      </p>
+
+      <details class="leader-note">
+        <summary>Stuck on this question? Reveal a leader's note</summary>
+        <div class="leader-note-content">
+          <div class="leader-note-heading">Leader's note</div>
+          <p>
+            John the Baptist came in the spirit and power
+            of Elijah, calling people to repent and preparing
+            the way for the Lord Jesus (Luke 1:16–17;
+            Mark 1:1–15). Through Jesus, God began the
+            promised work of restoration and reconciliation.
+          </p>
+          <br>
+          <p>
+            Jesus' first coming brought forgiveness and
+            reconciliation with God through his death and
+            resurrection. But we are still waiting for his
+            return, when he will bring final judgment,
+            defeat evil and fully establish his kingdom.
+            This will be the great day of the
+            LORD that Malachi points us to.
+          </p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- APPLICATION -->
+
+  <section class="section" data-section="3">
+    <div class="section-label">04 · Application (20 mins)</div>
+    <div class="section-description">
+      Think about how the passage should shape your everyday life.
+    </div>
+
+    <div class="question">
+      <div class="question-number">QUESTION 5</div>
+      <p>
+        God says, "Return to me, and I will return to you"
+        (3:7). Where might you be tempted to become complacent,
+        half-hearted or unfaithful in your relationship with God?
+        What would it look like to genuinely return to him?
+      </p>
+    </div>
+
+    <div class="question">
+      <div class="question-number">QUESTION 6</div>
+      <p>
+        Some people in Malachi's day thought it was futile
+        to serve God. Where might you feel that temptation
+        today? How should the promise that Jesus will return
+        and make all things right change the way you live,
+        serve and sacrifice now?
+      </p>
+    </div>
+
+
+  </section>
+
+  <div class="footer-nav">
+    <button class="nav-button" id="prev-button" disabled>
+      ← Previous
+    </button>
+
+    <button class="nav-button primary" id="next-button">
+      Next section →
+    </button>
+  </div>
+
+</main>
+
+<script>
+  const sections = document.querySelectorAll(".section");
+  const stepButtons = document.querySelectorAll(".step-button");
+  const progressFill = document.getElementById("progress-fill");
+  const progressLabel = document.getElementById("progress-label");
+  const progressCount = document.getElementById("progress-count");
+  const prevButton = document.getElementById("prev-button");
+  const nextButton = document.getElementById("next-button");
+  const completeMessage = document.getElementById("complete-message");
+
+  const names = [
+    "Introduction",
+    "Observation",
+    "Interpretation",
+    "Application"
+  ];
+
+  let currentStep = 0;
+
+  function showStep(step) {
+    currentStep = step;
+
+    sections.forEach((section, index) => {
+      section.classList.toggle("active", index === step);
+    });
+
+    stepButtons.forEach((button, index) => {
+      button.classList.toggle("active", index === step);
+      button.classList.toggle("completed", index < step);
+    });
+
+    progressFill.style.width = ((step + 1) / 4 * 100) + "%";
+    progressLabel.textContent = names[step];
+    progressCount.textContent = `Step ${step + 1} of 4`;
+
+    prevButton.disabled = step === 0;
+
+    if (step === 3) {
+      nextButton.textContent = "Back to beginning ↺";
+      completeMessage.style.display = "block";
+    } else {
+      nextButton.textContent = "Next section →";
+      completeMessage.style.display = "none";
+    }
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  }
+
+  stepButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      showStep(Number(button.dataset.step));
+    });
+  });
+
+  prevButton.addEventListener("click", () => {
+    if (currentStep > 0) {
+      showStep(currentStep - 1);
+    }
+  });
+
+  nextButton.addEventListener("click", () => {
+    if (currentStep < 3) {
+      showStep(currentStep + 1);
+    } else {
+      showStep(0);
+    }
+  });
+</script>
+
+</body>
+</html>
