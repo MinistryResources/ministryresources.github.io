@@ -1,0 +1,493 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pathways | St Paul's Carlingford</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'DM Sans', sans-serif;
+            color: #3A3A3C;
+            background: #fff;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: min(100% - 40px, 850px);
+            margin: 0 auto;
+        }
+
+        .hero {
+            padding: 90px 0 60px;
+            text-align: center;
+        }
+
+        .eyebrow {
+            color: #FF6131;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: clamp(38px, 7vw, 58px);
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin: 0 0 24px;
+            font-weight: 800;
+        }
+
+        .intro {
+            font-size: 19px;
+            color: #636366;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .content {
+            padding: 10px 0 80px;
+        }
+
+        .opening {
+            max-width: 720px;
+            margin: 0 auto 55px;
+            text-align: center;
+        }
+
+        .opening h2 {
+            font-size: 29px;
+            letter-spacing: -0.8px;
+            margin: 0 0 14px;
+        }
+
+        .opening p {
+            font-size: 17px;
+            color: #48484A;
+            margin: 0;
+        }
+
+        .pathways {
+            display: grid;
+            gap: 18px;
+            margin-bottom: 65px;
+        }
+
+        .pathway {
+            border: 1px solid #E6E6E9;
+            border-radius: 14px;
+            padding: 28px 30px;
+            background: #fff;
+        }
+
+        .pathway h3 {
+            font-size: 23px;
+            letter-spacing: -0.5px;
+            margin: 0 0 9px;
+        }
+
+        .pathway p {
+            font-size: 16px;
+            color: #48484A;
+            margin: 0 0 12px;
+        }
+
+        .pathway p:last-child {
+            margin-bottom: 0;
+        }
+
+        .pathway-type {
+            display: inline-block;
+            color: #4074EC;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .pathway-detail {
+            color: #636366;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 14px;
+        }
+
+        .pathway a {
+            color: #4074EC;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .pathway a:hover {
+            text-decoration: underline;
+        }
+
+        .form-section {
+            background: #F3F3F6;
+            padding: 40px;
+            border-radius: 16px;
+        }
+
+        .form-section h2 {
+            font-size: 29px;
+            letter-spacing: -0.8px;
+            margin: 0 0 8px;
+        }
+
+        .form-section > p {
+            color: #636366;
+            margin: 0 0 28px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: 7px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #D2D2D5;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 16px;
+            color: #3A3A3C;
+            background: #fff;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: 2px solid #4074EC;
+            border-color: #4074EC;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .checkbox-list {
+            display: grid;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .checkbox-option {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .checkbox-option input {
+            width: 18px;
+            height: 18px;
+            margin: 3px 0 0;
+            flex-shrink: 0;
+            accent-color: #4074EC;
+        }
+
+        .checkbox-hint {
+            font-size: 13px;
+            color: #8F8F92;
+            margin-top: 5px;
+        }
+
+        button {
+            display: inline-block;
+            width: 100%;
+            padding: 16px 24px;
+            background: #4074EC;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        button:hover {
+            background: #285ACB;
+        }
+
+        .small-print {
+            font-size: 13px;
+            color: #8F8F92;
+            text-align: center;
+            margin-top: 16px;
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                padding: 65px 0 40px;
+            }
+
+            .intro {
+                font-size: 17px;
+            }
+
+            .opening h2 {
+                font-size: 25px;
+            }
+
+            .pathway {
+                padding: 23px 21px;
+            }
+
+            .pathway h3 {
+                font-size: 21px;
+            }
+
+            .form-section {
+                padding: 27px 21px;
+            }
+
+            .form-section h2 {
+                font-size: 25px;
+            }
+
+            .content {
+                padding-bottom: 55px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="hero">
+        <div class="container">
+            <div class="eyebrow">St Paul's Carlingford</div>
+            <h1>Take your next step.</h1>
+            <p class="intro">
+                We'd love to see people at St Paul's growing in their faith,
+                discovering their gifts and being equipped to serve Jesus
+                wherever he leads them.
+            </p>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="container">
+
+            <section class="opening">
+                <h2>Equipped for a lifetime of serving Jesus</h2>
+                <p>
+                    Whether you're exploring the possibility of vocational ministry,
+                    wanting to grow in your ability to share the gospel, or considering
+                    theological study or cross-cultural mission, there are different
+                    ways to take a next step. You don't need to have it all figured out.
+                    These pathways are opportunities to learn, grow and explore how
+                    God might use you in his service.
+                </p>
+            </section>
+
+            <section class="pathways">
+
+                <article class="pathway">
+                    <div class="pathway-type">Discipleship and discernment</div>
+                    <h3>Greenhouse</h3>
+                    <p>
+                        Are you seriously considering vocational Christian ministry
+                        sometime in the future? Greenhouse is an opportunity to be
+                        intentionally discipled in a small group as you explore what
+                        it means to serve Jesus in ministry.
+                    </p>
+                    <p>
+                        Through Bible teaching, prayer, encouragement and conversation,
+                        you'll have space to grow in Christian character, deepen your
+                        understanding of ministry and think carefully about where God
+                        might be leading you.
+                    </p>
+                    <div class="pathway-detail">
+                        A small-group discipleship opportunity for those considering
+                        future vocational ministry.
+                    </div>
+                </article>
+
+                <article class="pathway">
+                    <div class="pathway-type">One year · One day per week</div>
+                    <h3>Ministry Apprenticeship</h3>
+                    <p>
+                        Curious about what working in church ministry might actually
+                        look like? A Ministry Apprenticeship is a chance to dip your
+                        toe in the water.
+                    </p>
+                    <p>
+                        Spend one day each week working alongside our ministry team,
+                        gaining practical experience, learning how church ministry
+                        works and developing your gifts. It's a great way to explore
+                        vocational ministry while continuing with your other work
+                        or study.
+                    </p>
+                    <div class="pathway-detail">
+                        A one-day-per-week internship over one year.
+                    </div>
+                </article>
+
+                <article class="pathway">
+                    <div class="pathway-type">Two years · Six days per week</div>
+                    <h3>Ministry Internship</h3>
+                    <p>
+                        Ready to dive more deeply into ministry? Our Ministry Internship
+                        is an opportunity to spend two years immersed in the life and
+                        work of St Paul's.
+                    </p>
+                    <p>
+                        You'll work closely with experienced ministry leaders, develop
+                        practical ministry skills, grow in your understanding of the
+                        Bible and gain experience in areas such as teaching, pastoral
+                        care, evangelism and leading others.
+                    </p>
+                    <div class="pathway-detail">
+                        A full-time, six-day-per-week ministry internship over two years.
+                    </div>
+                </article>
+
+                <article class="pathway">
+                    <div class="pathway-type">Study and theological formation</div>
+                    <h3>Theological Training</h3>
+                    <p>
+                        Want to deepen your understanding of God's word and be better
+                        equipped for a lifetime of Christian service? There are a
+                        range of opportunities to study theology, from introductory
+                        courses through to full-time theological degrees.
+                    </p>
+                    <p>
+                        <a href="https://moore.edu.au/" target="_blank" rel="noopener noreferrer">
+                            Explore study opportunities at Moore Theological College →
+                        </a>
+                    </p>
+                </article>
+
+                <article class="pathway">
+                    <div class="pathway-type">Cross-cultural mission</div>
+                    <h3>Mission Beyond Our Area</h3>
+                    <p>
+                        God's heart for the gospel extends beyond our local community.
+                        There are opportunities to serve Jesus in different cultures
+                        and contexts, sharing the good news and partnering with
+                        churches around the world.
+                    </p>
+                    <p>
+                        The Church Missionary Society (CMS) helps prepare, send and
+                        support people for long-term cross-cultural gospel ministry.
+                        If you've ever wondered whether God might be calling you
+                        to serve beyond Australia, it's worth exploring.
+                    </p>
+                    <p>
+                        <a href="https://www.cms.org.au/nswact/" target="_blank" rel="noopener noreferrer">
+                            Explore opportunities with CMS NSW & ACT →
+                        </a>
+                    </p>
+                </article>
+
+            </section>
+
+            <section class="form-section" id="register">
+                <h2>Interested in exploring a pathway?</h2>
+                <p>
+                    We'd love to hear from you. Let us know which opportunities
+                    interest you and someone from our ministry team will get in
+                    touch for a conversation. There's no obligation — it's simply
+                    a chance to explore what's possible.
+                </p>
+
+                <form action="#" method="post">
+
+                    <div class="form-group">
+                        <label for="name">Your name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone number</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Which pathways are you interested in?</label>
+                        <div class="checkbox-hint">Select as many as you'd like.</div>
+
+                        <div class="checkbox-list">
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="pathways[]" value="Greenhouse">
+                                <span>Greenhouse</span>
+                            </label>
+
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="pathways[]" value="Ministry Apprenticeship">
+                                <span>Ministry Apprenticeship</span>
+                            </label>
+
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="pathways[]" value="Ministry Internship">
+                                <span>Ministry Internship</span>
+                            </label>
+
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="pathways[]" value="Theological Training">
+                                <span>Theological Training</span>
+                            </label>
+
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="pathways[]" value="Mission Beyond Our Area">
+                                <span>Mission Beyond Our Area</span>
+                            </label>
+
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="pathways[]" value="Not sure yet">
+                                <span>I'm not sure yet — I'd just like to chat.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Anything else you'd like us to know? (optional)</label>
+                        <textarea id="message" name="message" placeholder="Tell us a little about what you're thinking..."></textarea>
+                    </div>
+
+                    <button type="submit">Register my interest</button>
+
+                    <p class="small-print">
+                        No pressure or obligation. We'd simply love to help you
+                        explore your next step.
+                    </p>
+
+                </form>
+            </section>
+
+        </div>
+    </main>
+
+</body>
+</html>
