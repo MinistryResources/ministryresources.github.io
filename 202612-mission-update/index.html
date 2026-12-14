@@ -1,0 +1,667 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mission Update | St Paul's Anglican Church</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --blue: #4074EC;
+    --blue-light: #618CF0;
+    --blue-pale: #EEF3FF;
+    --orange: #FE7235;
+    --orange-pale: #FFF1E9;
+    --charcoal: #252A35;
+    --grey: #687080;
+    --light: #F5F6F8;
+    --border: #E6E8ED;
+    --white: #FFFFFF;
+}
+
+* { box-sizing: border-box; }
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 20px;
+}
+
+body {
+    margin: 0;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--charcoal);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.container {
+    width: min(1050px, calc(100% - 48px));
+    margin: auto;
+}
+
+/* HERO */
+
+.hero {
+    background: var(--blue);
+    color: white;
+    padding: 70px 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-inner {
+    max-width: 1050px;
+    margin: auto;
+    position: relative;
+    z-index: 1;
+}
+
+.eyebrow {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(44px, 6vw, 66px);
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin: 0 0 18px;
+    font-weight: 800;
+}
+
+.hero p {
+    max-width: 620px;
+    font-size: 19px;
+    color: rgba(255,255,255,.9);
+    margin: 0;
+}
+
+.hero-circle {
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    border: 65px solid rgba(255,255,255,.09);
+    border-radius: 50%;
+    right: -100px;
+    bottom: -240px;
+}
+
+/* NAVIGATION */
+
+nav {
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.nav-inner {
+    max-width: 1050px;
+    margin: auto;
+    padding: 0 24px;
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--grey);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 16px 0;
+}
+
+nav a:hover { color: var(--blue); }
+
+/* SECTIONS */
+
+section { padding: 60px 0; }
+
+.section-label {
+    color: var(--blue);
+    text-transform: uppercase;
+    letter-spacing: 1.7px;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-size: clamp(30px, 4vw, 40px);
+    letter-spacing: -1px;
+    line-height: 1.15;
+    margin: 0 0 14px;
+    font-weight: 800;
+}
+
+.intro {
+    max-width: 700px;
+    color: var(--grey);
+    font-size: 16px;
+    margin: 0 0 30px;
+}
+
+/* STATS */
+
+.stats {
+    background: var(--light);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-top: 28px;
+}
+
+.stat {
+    background: white;
+    border-radius: 10px;
+    padding: 24px;
+    border: 1px solid var(--border);
+}
+
+.stat-number {
+    font-size: 43px;
+    line-height: 1.1;
+    color: var(--blue);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+.stat-label {
+    color: var(--grey);
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 7px;
+}
+
+.stats-note {
+    margin-top: 18px;
+    font-size: 13px;
+    color: var(--grey);
+}
+
+/* STORIES */
+
+.stories { background: white; }
+
+.story-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.story {
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: white;
+}
+
+.story.highlight {
+    border-top: 3px solid var(--orange);
+}
+
+.story h3 {
+    font-size: 19px;
+    margin: 0 0 8px;
+    font-weight: 800;
+}
+
+.story p {
+    font-size: 14px;
+    color: #555E6C;
+    margin: 0;
+    line-height: 1.7;
+}
+
+.story.full { grid-column: 1 / -1; }
+
+.youth-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.youth-list div {
+    padding: 12px;
+    border-radius: 8px;
+    background: var(--light);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.youth-list span {
+    display: block;
+    font-size: 12px;
+    color: var(--grey);
+    font-weight: 500;
+}
+
+/* GOALS */
+
+.goals { background: var(--blue-pale); }
+
+.goal-block {
+    background: white;
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 14px;
+}
+
+.goal-block h3 {
+    margin: 0 0 16px;
+    font-size: 20px;
+}
+
+.goal-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    padding: 17px 0 0;
+    border-top: 1px solid var(--border);
+}
+
+.goal-row h4 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .7px;
+    color: var(--blue);
+    margin: 0 0 9px;
+}
+
+.goal-row p {
+    font-size: 14px;
+    margin: 0;
+    color: var(--grey);
+}
+
+.goal-row ul {
+    padding-left: 18px;
+    margin: 0;
+    color: var(--grey);
+    font-size: 14px;
+}
+
+.goal-row li { margin-bottom: 5px; }
+
+.goal-number {
+    color: var(--blue);
+    font-weight: 800;
+}
+
+/* CHALLENGES */
+
+.challenges { background: white; }
+
+.challenge {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 18px;
+}
+
+.challenge-head {
+    background: var(--blue-pale);
+    padding: 21px 25px;
+}
+
+.challenge-head.global {
+    background: var(--orange-pale);
+}
+
+.challenge-head h3 {
+    font-size: 21px;
+    margin: 0;
+    font-weight: 800;
+}
+
+.challenge-body { padding: 24px 25px; }
+
+.challenge-item {
+    padding-left: 17px;
+    border-left: 3px solid var(--blue);
+    margin-bottom: 21px;
+}
+
+.challenge-item.orange {
+    border-left-color: var(--orange);
+}
+
+.challenge-item:last-child { margin-bottom: 0; }
+
+.challenge-item h4 {
+    font-size: 16px;
+    margin: 0 0 5px;
+}
+
+.challenge-item p {
+    font-size: 14px;
+    color: var(--grey);
+    margin: 0;
+}
+
+.big-idea {
+    background: var(--blue-pale);
+    border-left: 4px solid var(--blue);
+    padding: 20px 23px;
+    border-radius: 7px;
+    margin: 20px 0;
+}
+
+.big-idea p {
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.45;
+    margin: 0;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:700px) {
+    .hero { padding: 55px 24px; }
+    section { padding: 45px 0; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .story-grid { grid-template-columns: 1fr; }
+    .story.full { grid-column: auto; }
+    .youth-list { grid-template-columns: repeat(2, 1fr); }
+    .goal-row { grid-template-columns: 1fr; gap: 15px; }
+}
+
+@media(max-width:380px) {
+    .stat { padding: 17px; }
+    .stat-number { font-size: 36px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+    <div class="hero-inner">
+        <div class="eyebrow">St Paul's Anglican Church · Staff Update</div>
+        <h1>Mission Update</h1>
+        <p>2026 review and 2027 priorities</p>
+    </div>
+    <div class="hero-circle"></div>
+</header>
+
+<nav>
+    <div class="nav-inner">
+        <a href="#stats">2026 Stats</a>
+        <a href="#stories">Stories</a>
+        <a href="#goals">2027 Goals</a>
+        <a href="#challenges">Challenges</a>
+    </div>
+</nav>
+
+<!-- 2026 STATS -->
+
+<section class="stats" id="stats">
+<div class="container">
+    <div class="section-label">Tuesday Night Explore Christianity</div>
+    <h2>2026 Stats</h2>
+
+    <div class="stats-grid">
+        <div class="stat">
+            <div class="stat-number">36</div>
+            <div class="stat-label">Explorers who attended</div>
+        </div>
+        <div class="stat">
+            <div class="stat-number">22</div>
+            <div class="stat-label">New Christians who attended</div>
+        </div>
+        <div class="stat">
+            <div class="stat-number">35</div>
+            <div class="stat-label">Helpers</div>
+        </div>
+        <div class="stat">
+            <div class="stat-number">26</div>
+            <div class="stat-label">Inviters</div>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- STORIES -->
+
+<section class="stories" id="stories">
+<div class="container">
+    <div class="section-label">2026</div>
+    <h2>19 Stories of Commitment to Jesus</h2>
+    <p class="intro">People across our church and ministries who committed or recommitted their lives to Jesus this year.</p>
+
+    <div class="story-grid">
+
+        <article class="story highlight">
+            <h3>Hector</h3>
+            <p>After exploring Christianity, Hector shared that he had decided over summer to "commit his life to God" and be baptised. He wants to keep exploring what that means for him.</p>
+        </article>
+
+        <article class="story highlight">
+            <h3>Pippa</h3>
+            <p>She has committed to following Jesus after a season of attending Explore Christianity and Night Church.</p>
+        </article>
+
+        <article class="story highlight">
+            <h3>Leong</h3>
+            <p>After completing the Mandarin Gospel Class material, Leong told Victor he had accepted Jesus. He has since joined a small group.</p>
+        </article>
+
+        <article class="story highlight">
+            <h3>Gabi</h3>
+            <p>Originally invited to Explore Christianity by Esther Loh, Gabi has begun attending Early Morning Church and is growing in her faith.</p>
+        </article>
+
+        <article class="story full">
+            <h3>Youth — Six recommitments at KYCK</h3>
+            <p>Mark reported six young people who recommitted their faith at KYCK.</p>
+            <div class="youth-list">
+                <div>Ana <span>Year 9</span></div>
+                <div>Alyx <span>Year 10</span></div>
+                <div>Rose <span>Year 10</span></div>
+                <div>Jeremy <span>Year 9</span></div>
+                <div>Daniel <span>Year 9</span></div>
+                <div>Mia <span>Year 12</span></div>
+            </div>
+        </article>
+
+        <article class="story highlight">
+            <h3>Jin</h3>
+            <p>Jin came to Bible Explorers Group and shared that he had recently started in his faith.</p>
+        </article>
+
+        <article class="story highlight">
+            <h3>Jessie and Ryan</h3>
+            <p>Both started attending Mandarin Church in January, became Christians in Term 2 and were baptised.</p>
+        </article>
+
+        <article class="story highlight">
+            <h3>Hannah</h3>
+            <p>After speaking about prayer and being "thankful to God", Hannah was asked whether she had become a Christian. She replied, "I think so!" She was originally invited to Christianity Explored in 2024 by Viana Vom.</p>
+        </article>
+
+        <article class="story highlight">
+            <h3>Amelia</h3>
+            <p>After coming out of a cult background and exploring Christianity at St Paul's, Amelia has settled into regular church attendance and is convicted about the need to follow Jesus. She first came to Afternoon Church after encountering Jordan Peterson content online.</p>
+        </article>
+
+        <article class="story highlight">
+            <h3>Jenny</h3>
+            <p>After attending Christianity Explored at Wednesday Women several years ago, Jenny continued exploring at Epping Baptist. Dot shared the wonderful news that she was getting baptised at her church.</p>
+        </article>
+
+        <article class="story highlight">
+            <h3>Olivia</h3>
+            <p>Having attended Night Church for some time, Olivia came to Explore Christianity and ticked "I've decided to become a Christian" on the final night. She also shared that she had recommitted herself to following Jesus this year.</p>
+        </article>
+
+        <article class="story highlight">
+            <h3>Jane</h3>
+            <p>Formerly an atheist, Jane came to believe in Jesus' death and resurrection and sought advice about beginning a relationship with God. She has since been regularly attending church, joining in the singing and trusting God.</p>
+        </article>
+
+        <article class="story highlight">
+            <h3>Korlina</h3>
+            <p>Korlina came through a Facebook advertisement after two years away from church. She recommitted her faith in Jesus and is now seeking to help her family commit to faith and church life too.</p>
+        </article>
+
+    </div>
+</div>
+</section>
+
+<!-- 2027 GOALS -->
+
+<section class="goals" id="goals">
+<div class="container">
+    <div class="section-label">Looking ahead</div>
+    <h2>Goals for 2027</h2>
+    <p class="intro">Our mission: to see people move from death to life through Jesus Christ.</p>
+
+    <div class="goal-block">
+        <h3>1. Local Mission — Evangelism</h3>
+        <div class="goal-row">
+            <div>
+                <h4>Desired outcomes</h4>
+                <p><span class="goal-number">1 per week</span> — an average of one person professing new commitment or recommitment to Christ each week.</p>
+                <p style="margin-top:10px;">Develop a target for children making 'big faith decisions', and how we talk about them.</p>
+            </div>
+            <div>
+                <h4>Planned actions</h4>
+                <ul>
+                    <li>Run Explore Christianity each term.</li>
+                    <li>Develop youth mission pathways with Zac Clifton (SALT Mission Driver).</li>
+                    <li>Improve external communications to drive first-time visits.</li>
+                    <li>Develop evangelism training with Mission Drivers.</li>
+                    <li>Develop a way to track children's 'Big Faith Decisions'.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="goal-block">
+        <h3>2. Local Mission — Mercy Ministry</h3>
+        <div class="goal-row">
+            <div>
+                <h4>Desired outcome</h4>
+                <p>Sustain practical care for <span class="goal-number">5+ non-believers</span> in our local community.</p>
+            </div>
+            <div>
+                <h4>Planned actions</h4>
+                <ul>
+                    <li>Develop internal and external communications.</li>
+                    <li>Drive more local referrals.</li>
+                    <li>Continue developing our volunteer base.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="goal-block">
+        <h3>3. Global Mission Support</h3>
+        <div class="goal-row">
+            <div>
+                <h4>Desired outcomes</h4>
+                <ul>
+                    <li>Refresh the Global Mission team's scope and five-year goals.</li>
+                    <li>Help Kylie transition into a global-mission-related role she can serve gladly in.</li>
+                    <li><span class="goal-number">20+ new sign-ups</span> for Compassion child support.</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Planned actions</h4>
+                <ul>
+                    <li>Recruit a Global Mission team leader.</li>
+                    <li>Hold a refresh meeting with the GMT early in 2027.</li>
+                    <li>Develop Kylie's role in consultation with the Ministry Team.</li>
+                    <li>Run Compassion Sunday 2027.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- CHALLENGES -->
+
+<section class="challenges" id="challenges">
+<div class="container">
+    <div class="section-label">Strategic priorities</div>
+    <h2>Main Challenges</h2>
+    <p class="intro">Where do we need to focus our attention?</p>
+
+    <div class="challenge">
+        <div class="challenge-head">
+            <h3>Local Mission</h3>
+        </div>
+        <div class="challenge-body">
+
+            <div class="challenge-item">
+                <h4>Raising and sustaining 'mission heat'</h4>
+                <p>How do we build and sustain a culture of evangelistic energy and intentionality across the church?</p>
+            </div>
+
+            <div class="challenge-item">
+                <h4>Reaching our local community</h4>
+                <p>Hundreds of thousands of people in our local area need to know Jesus, but don't yet have clarity on what St Paul's is or who Jesus is. How do we reach them?</p>
+            </div>
+
+            <div class="big-idea">
+                <p>The big goal is not that people come to Explore Christianity, but that people explore Christianity.</p>
+            </div>
+
+            <div class="challenge-item">
+                <h4>Keeping Explore Christianity purposeful</h4>
+                <p>We need to constantly evaluate whether the program is helping people explore Christianity, consider Jesus and take steps towards following him.</p>
+            </div>
+
+            <div class="challenge-item">
+                <h4>Bible Explorers Group</h4>
+                <p>Should it multiply further? How might the Homogenous Unit Principle inform our thinking?</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="challenge">
+        <div class="challenge-head global">
+            <h3>Global Mission</h3>
+        </div>
+        <div class="challenge-body">
+
+            <div class="challenge-item orange">
+                <h4>Raising global mission heat</h4>
+                <p>Grow awareness, enthusiasm and commitment to global mission across the church.</p>
+            </div>
+
+            <div class="challenge-item orange">
+                <h4>Finding a team leader</h4>
+                <p>Identify someone to lead and coordinate our Global Mission Support team.</p>
+            </div>
+
+            <div class="challenge-item orange">
+                <h4>Developing a missionary policy</h4>
+                <p>Establish a robust framework for taking on and supporting new missionaries.</p>
+            </div>
+
+            <div class="challenge-item orange">
+                <h4>Helping missionaries land well back in Australia</h4>
+                <p>Support the transition home for the Fields, Lovells and Nicolles.</p>
+            </div>
+
+        </div>
+    </div>
+</div>
+</section>
+
+</body>
+</html>
