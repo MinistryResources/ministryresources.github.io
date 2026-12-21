@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night Church Focus Meeting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brand-blue:#4074EC;
+    --brand-orange:#FF6131;
+    --orange-50:#FFF2EE; --orange-100:#FFDED4;
+    --white:#FFFFFF; --grey-100:#E6E6E9; --grey-200:#D2D2D5;
+    --grey-600:#636366; --grey-700:#48484A; --ink:#1C1C1E;
+    --gap:20px; --margin:100px; --content-max:1050px;
+    --section:72px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--white);color:var(--ink);
+    font-family:"DM Sans",system-ui,sans-serif;font-size:20px;line-height:1.5;letter-spacing:.1px;
+    -webkit-font-smoothing:antialiased}
+  a{color:var(--brand-blue)}
+  .wrap{max-width:calc(var(--content-max) + var(--margin)*2);margin:0 auto;padding:0 var(--margin)}
+  p{margin:0 0 var(--gap)}
+  p:last-child{margin-bottom:0}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:var(--section) 0 48px}
+  .eyebrow{display:inline-block;background:var(--orange-100);color:var(--ink);
+    font-weight:600;font-size:16px;line-height:1;padding:10px 14px;margin-bottom:20px}
+  h1{margin:0;font-size:64px;line-height:1.05;font-weight:700;letter-spacing:-1.5px}
+  h1 span{color:var(--brand-blue)}
+
+  /* ---------- Sections ---------- */
+  section{padding:var(--section) 0}
+  .intro{padding-top:0}
+  .intro .wrap > *{max-width:760px}
+  .label{font-size:18px;font-weight:600;line-height:1;color:var(--brand-blue);margin:0 0 16px;letter-spacing:.2px}
+  h2{font-size:40px;line-height:1.15;font-weight:800;letter-spacing:-.6px;margin:0 0 28px}
+  h3{font-size:24px;line-height:1.2;font-weight:800;margin:0 0 8px}
+  .two{display:grid;grid-template-columns:1fr 1.6fr;gap:56px;align-items:start}
+  .muted{color:var(--grey-700)}
+
+  #details{border-top:1px solid var(--grey-100)}
+
+  /* Details cards */
+  .details{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin:0 0 56px}
+  .detail{background:var(--white);border:1px solid var(--grey-200);padding:24px 28px}
+  .detail .k{font-size:16px;font-weight:600;color:var(--grey-600);margin:0 0 8px;text-transform:uppercase;letter-spacing:1px}
+  .detail .v{font-size:28px;font-weight:800;line-height:1.15;margin:0}
+  .detail .s{font-size:18px;color:var(--grey-700);margin:6px 0 0}
+
+  /* Agenda */
+  .agenda{counter-reset:step;list-style:none;margin:0;padding:0;border-top:1px solid var(--grey-200)}
+  .agenda li{counter-increment:step;display:grid;grid-template-columns:64px 1fr;gap:20px;padding:24px 0;border-bottom:1px solid var(--grey-200)}
+  .agenda li::before{content:counter(step,decimal-leading-zero);font-size:36px;font-weight:800;line-height:1;color:var(--brand-blue);letter-spacing:-1px}
+  .agenda p{margin:0;color:var(--grey-700)}
+
+  /* Note */
+  .note{background:var(--orange-50);border-left:6px solid var(--brand-orange);padding:24px 28px;margin-top:56px}
+
+  /* RSVP */
+  .rsvp{background:var(--brand-blue);color:var(--white)}
+  .rsvp .label{color:var(--white);opacity:.9}
+  .rsvp h2{color:var(--white);margin-bottom:20px}
+  .rsvp-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:start}
+  .deadline{display:inline-block;background:var(--brand-orange);color:var(--ink);font-weight:700;font-size:20px;line-height:1;padding:14px 18px;margin:0 0 24px}
+  .form-frame{background:var(--white);padding:8px}
+  .form-frame iframe{display:block;width:100%;height:760px;border:0}
+  .form-fallback{margin:12px 0 0;font-size:16px}
+  .form-fallback a{color:var(--white);font-weight:600}
+
+  /* Contact */
+  .contact-inner{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+  .contact h2{margin:0 0 8px}
+  .phone{font-size:32px;font-weight:800;letter-spacing:-.5px;color:var(--ink);text-decoration:none;border-bottom:4px solid var(--brand-orange)}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1200px){
+    :root{--margin:50px}
+    h1{font-size:52px}
+  }
+  @media (max-width:900px){
+    .two,.rsvp-grid{grid-template-columns:1fr;gap:28px}
+    .details{grid-template-columns:1fr;margin-bottom:40px}
+  }
+  @media (max-width:768px){
+    :root{--margin:25px;--section:52px}
+    html,body{font-size:18px}
+    .hero{padding-bottom:32px}
+    h1{font-size:40px;letter-spacing:-.6px}
+    h2{font-size:30px;margin-bottom:20px}
+    .agenda li{grid-template-columns:48px 1fr;gap:14px}
+    .agenda li::before{font-size:28px}
+    .note{margin-top:40px}
+    .form-frame iframe{height:820px}
+    .phone{font-size:26px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">You're invited</span>
+    <h1>Night Church <span>Focus Meeting</span></h1>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="wrap">
+      <p class="label">Why we're meeting</p>
+      <p>Our hope is that Night Church is a place where young adults are helped to love God, enjoy fellowship, grow as disciples of Jesus, serve one another, and share their faith with the people in their lives who don't yet believe.</p>
+      <p>To help that happen, we want to keep asking the people who are part of it how it's actually going: what's been helpful, what hasn't, and what you think could change.</p>
+      <p class="muted">So we'd love you to join us for a relaxed feedback session over lunch.</p>
+    </div>
+  </section>
+
+  <section id="details">
+    <div class="wrap">
+      <h2>The details</h2>
+
+      <div class="details">
+        <div class="detail"><p class="k">When</p><p class="v">Sunday 14 February</p><p class="s">12pm – 2pm</p></div>
+        <div class="detail"><p class="k">Where</p><p class="v">The Den</p><p class="s">At church</p></div>
+        <div class="detail"><p class="k">RSVP</p><p class="v">By Monday 8 February</p><p class="s">So we can cater lunch</p></div>
+      </div>
+
+      <div class="two">
+        <div>
+          <h3>How the time will run</h3>
+          <p class="muted">Please come on time so we can all enjoy lunch together before we dive in.</p>
+        </div>
+        <ol class="agenda">
+          <li><div><h3>Lunch together</h3><p>We'll start by sharing a meal and catching up.</p></div></li>
+          <li><div><h3>Open feedback</h3><p>Anything on your mind about Night Church: what's working, what isn't, what you've noticed.</p></div></li>
+          <li><div><h3>The five purposes of church</h3><p>We'll reflect together on how Night Church is going in each of the five purpose areas: <strong>mission, membership, maturity, ministry and magnification</strong>.</p></div></li>
+          <li><div><h3>Ideas for change</h3><p>We'll finish by gathering practical suggestions for what we could do differently.</p></div></li>
+        </ol>
+      </div>
+
+      <div class="note">
+        <p>We ran a session like this in mid-2026, and as your Night Church focus leaders, we (Pip and Naomi) found it so helpful that we want to keep doing it. We hope you'll find it encouraging too, hearing from your peers and helping Night Church grow together.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rsvp" id="rsvp">
+    <div class="wrap rsvp-grid">
+      <div>
+        <p class="label">RSVP</p>
+        <h2>Can you make it?</h2>
+        <span class="deadline">Please reply by Monday 8 Feb</span>
+        <p>Let us know either way, it really helps with lunch numbers.</p>
+        <p>Feel very free to share this page with anyone you think would like to come, as long as they're a Christian and a regular at Night Church.</p>
+      </div>
+      <div>
+        <div class="form-frame">
+          <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfNbTjqaAfVQ8EUcszg28it-OZcL_9AVHR4KXjTaP2qzGUIiA/viewform?embedded=true" title="Night Church Focus Meeting RSVP form" loading="lazy">Loading…</iframe>
+        </div>
+        <p class="form-fallback">Form not loading? <a href="https://docs.google.com/forms/d/e/1FAIpQLSfNbTjqaAfVQ8EUcszg28it-OZcL_9AVHR4KXjTaP2qzGUIiA/viewform" target="_blank" rel="noopener">Open the RSVP form in a new tab</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div class="wrap contact-inner">
+      <div>
+        <h2>Got a question?</h2>
+        <p class="muted">Message Pip any time, happy to help.</p>
+      </div>
+      <a class="phone" href="sms:+61430145585">0430 145 585</a>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>
